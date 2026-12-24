@@ -290,7 +290,7 @@ describe('grok getMessageBubbles text', () => {
             + '<section class="inline-media-container flex flex-col gap-1 clear-both"></section>'
             + '</div></div>'
             + '<div id="response-1"><div data-testid="assistant-message">'
-            + '<h2 class="sr-only">Grok</h2><div class="thinking-container mb-1">Worked for 3s</div>'
+            + '<h2 data-no-copy="true">Grok</h2><div class="thinking-container mb-1">Worked for 3s</div>'
             + '<div class="relative">hi back</div>'
             + '<div class="flex gap-2 mt-2 -ms-2 print:hidden"></div>'
             + '</div></div>'
