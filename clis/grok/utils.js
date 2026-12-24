@@ -15,7 +15,7 @@ export const IS_VISIBLE_JS = `
 `;
 
 // Grok wraps every turn in screen-reader and chrome nodes that innerText
-// picks up: `h2.sr-only` carries the speaker label ("你" / "Grok") and
+// picks up: `h2.sr-only` and `h2[data-no-copy="true"]` carry the speaker label ("你" / "Grok") and
 // `.thinking-container` carries the reasoning timer ("工作了 3s"). Strip them
 // from a clone so a bubble's text and HTML are just the message. The clone is
 // attached off-screen for the read because a detached node's innerText falls
