@@ -23,7 +23,7 @@ export const IS_VISIBLE_JS = `
 export const MESSAGE_CONTENT_JS = `
   const messageContent = (node) => {
     const clone = node.cloneNode(true);
-    clone.querySelectorAll('.sr-only, .thinking-container').forEach((child) => child.remove());
+    clone.querySelectorAll('.sr-only, .thinking-container, h2[data-no-copy="true"]').forEach((child) => child.remove());
     const holder = document.createElement('div');
     holder.setAttribute('aria-hidden', 'true');
     holder.style.cssText = 'position:fixed;left:-99999px;top:0;width:800px;';
