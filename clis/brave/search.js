@@ -27,7 +27,15 @@ function buildExtractorJs(limit) {
     var href = linkEl ? linkEl.getAttribute('href') || '' : '';
     var snippet = snippetEl ? snippetEl.textContent.trim() : '';
     if (!title || !href || seen[href]) continue;
-    if (href.indexOf('/') === 0) continue;
+    if (href.indexOf('/') === 0) {
+      try {
+        var resolved = new URL(href, window.location.origin);
+        if (resolved.origin !== window.location.origin) continue;
+        href = resolved.href;
+      } catch {
+        continue;
+      }
+    }
     seen[href] = true;
     results.push([title, href, snippet]);
   }
