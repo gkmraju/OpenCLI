@@ -3210,6 +3210,8 @@ describe('background tab isolation', () => {
     }, browserKey('default'));
     expect(result.ok).toBe(false);
     expect(result.errorCode).toBe('native_input_hidden');
+    expect(result.errorHint).toContain('tab select <targetId>');
+    expect(result.errorHint).not.toContain('restore');
     const mouse = chrome.debugger.sendCommand.mock.calls.filter((call: unknown[]) => call[1] === 'Input.dispatchMouseEvent');
     expect(mouse).toHaveLength(0);
   });
