@@ -170,6 +170,9 @@ describe('BasePage annotatedScreenshot', () => {
 });
 
 describe('BasePage native input routing', () => {
+  it('explains how to select a hidden background tab without restoring its window', () => {
+    expect(new NativeInputVisibilityError().hint).toBe("Select the target tab with `opencli browser --session <session> tab select <targetId>`, then retry. The background window can remain minimized; it does not need to be restored or focused.");
+  });
   it('types rich-editor text via native Input.insertText when available', async () => {
     const page = new ActionPage();
     page.nativeType = vi.fn().mockResolvedValue(undefined);
