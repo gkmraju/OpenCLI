@@ -109,7 +109,7 @@ export function unconfirmedInput(action: string): CliError {
 export class NativeInputVisibilityError extends CommandExecutionError {
   constructor() {
     super('Native input requires a visible browser page; input was not dispatched.',
-      'Select the target tab and restore/uncover its browser window, then retry.');
+      'Select the target tab with `opencli browser --session <session> tab select <targetId>`, then retry. The background window can remain minimized; it does not need to be restored or focused.');
   }
 }
 
