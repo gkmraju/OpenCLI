@@ -3157,7 +3157,7 @@ async function handleInteract(cmd: Command, leaseKey: string): Promise<Result> {
     ok: false,
     errorCode: 'native_input_hidden',
     error: 'Native input requires a visible browser page; input was not dispatched.',
-    errorHint: 'Select the target tab and restore/uncover its browser window, then retry.',
+    errorHint: 'Select the target tab with `opencli browser --session <session> tab select <targetId>`, then retry. The background window can remain minimized; it does not need to be restored or focused.',
   });
 
   // Page-level `press` when no locator is provided
