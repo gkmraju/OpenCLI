@@ -214,7 +214,7 @@ Native click, key, hover, double-click and drag actions require the target page
 to report `document.visibilityState === 'visible'`. If Chrome reports a hidden
 page (for example a background tab or a minimized/occluded window), OpenCLI
 returns `COMMAND_EXEC` before dispatching native input. Visibility-check failures
-also stop the action. Select the intended tab and restore/uncover its window,
-then retry. OpenCLI does not automatically focus the window or replay a blocked
+also stop the action. Select the intended tab with `opencli browser --session <session> tab select <targetId>`,
+then retry. A background window can remain minimized; it does not need to be restored or focused. OpenCLI does not automatically focus the window or replay a blocked
 native action through synthetic DOM events. Visibility is a precondition, not a
 verification that the application completed the requested action.
